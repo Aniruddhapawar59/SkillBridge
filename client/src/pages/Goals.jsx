@@ -26,8 +26,13 @@ function Goals() {
             setGoals(response.data);
             console.log("Fetched Goals:", response.data);
         } catch (err) {
-            setError("Unable to load learning goals.");
-        }
+    const message =
+        err.response?.data?.message ||
+        err.response?.data?.error ||
+        "Unable to load learning goals. Please try again.";
+
+    setError(message);
+}
     };
 
     useEffect(() => {
@@ -60,10 +65,13 @@ function Goals() {
 
             fetchGoals();
         } catch (err) {
-            setError(
-                err.response?.data?.message || "Unable to add goal."
-            );
-        }
+    const message =
+        err.response?.data?.message ||
+        err.response?.data?.error ||
+        "Unable to add goal. Please try again.";
+
+    setError(message);
+}
     };
 const editGoal = async (goal) => {
     const newTitle = window.prompt("Enter updated goal title:", goal.title);
@@ -80,8 +88,13 @@ const editGoal = async (goal) => {
         fetchGoals();
         alert("Goal updated successfully!");
     } catch (err) {
-        setError("Unable to update goal.");
-    }
+    const message =
+        err.response?.data?.message ||
+        err.response?.data?.error ||
+        "Unable to update goal. Please try again.";
+
+    setError(message);
+}
 };
 
 const deleteGoal = async (id) => {
@@ -95,8 +108,13 @@ const deleteGoal = async (id) => {
         fetchGoals();
         alert("Goal deleted successfully!");
     } catch (err) {
-        setError("Unable to delete goal.");
-    }
+    const message =
+        err.response?.data?.message ||
+        err.response?.data?.error ||
+        "Unable to delete goal. Please try again.";
+
+    setError(message);
+}
 };
     return (
         <div className="dashboard-content">
@@ -195,23 +213,33 @@ const deleteGoal = async (id) => {
 
 <button
     onClick={async () => {
-        await API.put(
-            `/goals/${goal._id}`,
-            {
-                progress: Number(goal.newProgress),
-                status:
-                    Number(goal.newProgress) === 100
-                        ? "Completed"
-                        : Number(goal.newProgress) > 0
-                        ? "In Progress"
-                        : "Not Started"
-            },
-            {
-                headers: { Authorization: `Bearer ${token}` }
-            }
-        );
+        try {
+            await API.put(
+                `/goals/${goal._id}`,
+                {
+                    progress: Number(goal.newProgress),
+                    status:
+                        Number(goal.newProgress) === 100
+                            ? "Completed"
+                            : Number(goal.newProgress) > 0
+                            ? "In Progress"
+                            : "Not Started"
+                },
+                {
+                    headers: { Authorization: `Bearer ${token}` }
+                }
+            );
 
-        fetchGoals();
+            await fetchGoals();
+            setError("");
+        } catch (err) {
+            const message =
+                err.response?.data?.message ||
+                err.response?.data?.error ||
+                "Unable to update progress. Please try again.";
+
+            setError(message);
+        }
     }}
 >
     Update Progress
