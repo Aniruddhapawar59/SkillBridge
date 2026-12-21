@@ -188,6 +188,150 @@ Code0 was used during development to understand the project structure and review
 
 Development activities, prompts, findings, independent verification and outcomes are documented in the AI Development Experience section.
 
+### Code0 Activity 3: Rate-Limiting Implementation Review
+
+**Objective:**
+
+To review the rate-limiting implementation of the SkillBridge MERN application and verify the security of login and registration APIs.
+
+**Files Analyzed:**
+
+1. `server/middleware/rateLimitMiddleware.js`
+2. `server/routes/authRoutes.js`
+3. `server/index.js`
+
+**Code0 Assistance:**
+
+Code0 was used to analyze the rate-limiting middleware and examine the request limits, time windows, route integration, HTTP 429 responses and backend security configuration.
+
+**Implementation Details:**
+
+- Login API: Maximum 10 requests per 15 minutes.
+- Registration API: Maximum 5 requests per 15 minutes.
+- Express Rate Limit middleware was integrated into authentication routes.
+- Excessive requests receive HTTP 429 (Too Many Requests).
+
+**Independent Verification:**
+
+The implementation was manually checked in VS Code. Code0's recommendations were compared with the official Express Rate Limit documentation.
+
+The existing `standardHeaders: "draft-8"` configuration and JSON error-message format were confirmed as supported options.
+
+**Outcome:**
+
+The review helped verify the authentication rate-limiting implementation and identify additional production security recommendations, including restricting CORS origins and using Helmet security headers.
+
+No automatic code modifications were made by Code0 during this review.
+
+
+**Manual Testing Results:**
+
+Login Rate Limiting:
+- First request: HTTP 401 (Invalid credentials).
+- Second request: HTTP 401 (Invalid credentials).
+- Third request: HTTP 429 (Too Many Requests).
+- Result: Passed.
+
+Registration Rate Limiting:
+- First five requests: HTTP 400 (Validation error).
+- Sixth request: HTTP 429 (Too Many Requests).
+- Result: Passed.
+
+**Final Configuration:**
+- Login: 10 requests per 15 minutes.
+- Registration: 5 requests per 15 minutes.
+
+The temporary testing configuration was restored after verification.
+
+
+### Code0 Activity 4: Backend Validation Review
+
+**Objective:**
+
+To analyze the backend validation, authorization and error-handling mechanisms of the SkillBridge MERN application.
+
+**Files Analyzed:**
+
+1. `server/controllers/goalController.js`
+2. `server/models/Goal.js`
+3. `server/routes/goalRoutes.js`
+4. `server/middleware/authMiddleware.js`
+
+**Code0 Assistance:**
+
+Code0 reviewed the backend learning-goal functionality and identified issues involving title validation, target-date validation, progress limits, MongoDB ObjectId handling and API response status codes.
+
+**Independent Verification:**
+
+The suggestions were compared against the actual backend source code. Existing authentication, goal ownership checks, progress limits and status validation were verified.
+
+**Improvements Implemented:**
+
+- Added goal title length validation.
+- Added description validation.
+- Added target-date validation.
+- Improved progress validation.
+- Added MongoDB ObjectId validation.
+- Restricted editable fields to prevent unauthorized ownership changes.
+- Improved API validation error responses.
+
+**Outcome:**
+
+The review helped improve backend data validation, authorization and error handling. The updated application was restarted successfully, and functional testing was planned to verify the changes.
+
+
+**Backend Validation Testing Results:**
+
+| Test Case | Expected HTTP Status | Result |
+|---|---:|---|
+| Create valid learning goal | 201 | Passed |
+| Create goal with past date | 400 | Passed |
+| Update progress to 150% | 400 | Passed |
+| Update progress to 50% | 200 | Passed |
+| Update progress to 100% | 200 | Passed |
+| Edit learning goal | 200 | Passed |
+| Delete learning goal | 200 | Passed |
+| Invalid MongoDB ObjectId | 400 | Passed |
+| Non-existent goal | 404 | Passed |
+
+**Testing Outcome:**
+
+The backend validation and goal management workflows were manually tested. Invalid input was rejected, valid operations worked, and missing resources returned appropriate HTTP responses.
+
+
+### Code0 Activity 5: Manual Testing Plan and Test Case Generation
+
+**Objective:**
+
+To prepare a comprehensive manual testing plan for the SkillBridge MERN application.
+
+**Tool Used:** Code0 VS Code Extension
+
+**Code0 Assistance:**
+
+Code0 analyzed the frontend and backend testing requirements and generated 52 test cases covering:
+
+1. User registration and login.
+2. JWT authentication and protected routes.
+3. Login and registration rate limiting.
+4. Creating, editing and deleting learning goals.
+5. Progress validation between 0 and 100.
+6. Target date validation.
+7. Invalid MongoDB ObjectId handling.
+8. Missing learning goal handling.
+9. MongoDB connection failures.
+10. API error handling.
+
+**Independent Verification:**
+
+The proposed test cases were compared against the actual SkillBridge implementation. Test conditions and expected API responses were reviewed and corrected where necessary.
+
+**Outcome:**
+
+A structured manual testing plan was prepared to verify the functionality, security, validation and reliability of SkillBridge.
+
+The testing plan also identified additional edge cases involving unauthorized access, invalid inputs, concurrent updates and database failures.
+
 ## 10. Known Limitations
 
 - The current frontend API configuration uses a local development URL.
@@ -213,3 +357,24 @@ College: DYPIEMR
 Programme: B.E. Artificial Intelligence and Data Science
 
 Roll Number: BEBD23260
+
+
+
+## Application Screenshots
+
+### 1. Login Page
+![SkillBridge Login](screenshots/login.png)
+
+### 2. Student Dashboard
+![Student Dashboard](screenshots/dashboard.png)
+
+### 3. Learning Goals
+![Learning Goals](screenshots/goals.png)
+
+### 4. Add Learning Goal
+![Add Goal](screenshots/add-goal.png)
+
+### 5. Progress Tracking
+![Progress Tracking](screenshots/progress.png)
+
+

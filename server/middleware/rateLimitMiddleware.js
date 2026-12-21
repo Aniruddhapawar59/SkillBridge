@@ -1,6 +1,7 @@
 
 const { rateLimit } = require("express-rate-limit");
 
+// Temporary login testing limit
 const loginLimiter = rateLimit({
     windowMs: 15 * 60 * 1000,
     limit: 10,
@@ -11,6 +12,7 @@ const loginLimiter = rateLimit({
     }
 });
 
+// Registration rate limit
 const registerLimiter = rateLimit({
     windowMs: 15 * 60 * 1000,
     limit: 5,
