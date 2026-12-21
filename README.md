@@ -188,6 +188,69 @@ Code0 was used during development to understand the project structure and review
 
 Development activities, prompts, findings, independent verification and outcomes are documented in the AI Development Experience section.
 
+
+### Code0 Activity 1: Project Understanding and Code Review
+
+**Objective:**
+
+To analyze the SkillBridge MERN application and identify bugs, authentication issues, API errors and React best-practice improvements.
+
+**Tool Used:** Code0 VS Code Extension
+
+**Files Reviewed:**
+- Goals.jsx
+- Authentication components
+- API services
+- Backend controllers
+- Protected routes
+
+**Code0 Assistance:**
+
+Code0 analyzed the project structure and identified potential improvements involving error handling, form validation, loading states, component organization and authentication.
+
+**Outcome:**
+
+The review provided recommendations to improve application reliability, maintainability and user experience.
+
+No automatic code modifications were made during this review.
+
+---
+
+### Code0 Activity 2: Authentication Security Review
+
+**Objective:**
+
+To examine authentication and authorization security in the SkillBridge application.
+
+**Files Reviewed:**
+- AuthContext.jsx
+- api.js
+- ProtectedRoute.jsx
+- authController.js
+- authMiddleware.js
+
+**Code0 Assistance:**
+
+Code0 reviewed JWT generation and verification, password hashing, token storage, login functionality, protected routes, token expiration and unauthorized responses.
+
+**Key Recommendations:**
+- Improve JWT token management.
+- Review token expiration settings.
+- Improve unauthorized response handling.
+- Introduce login and registration rate limiting.
+- Strengthen password validation.
+- Consider protection against repeated login attempts.
+
+**Independent Verification:**
+
+The recommendations were compared against the actual implementation. The previously implemented Axios 401 interceptor was identified as an existing improvement.
+
+**Outcome:**
+
+The review helped identify authentication security improvements and provided guidance for strengthening the backend authentication system.
+
+No automatic code modifications were made during this review.
+
 ### Code0 Activity 3: Rate-Limiting Implementation Review
 
 **Objective:**
