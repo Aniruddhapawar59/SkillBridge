@@ -423,8 +423,6 @@ Roll Number: BEBD23260
 
 
 
-## Application Screenshots
-
 ### 1. Login Page
 ![SkillBridge Login](screenshots/login.png)
 
